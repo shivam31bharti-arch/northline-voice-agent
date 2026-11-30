@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Northline Health — Appointment Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F4F6F6; --surface:#FFFFFF; --raise:#FAFBFB;
+  --ink:#0A1F24; --ink-2:#46595E; --ink-3:#7C8B8F;
+  --brand:#0C4F58; --brand-2:#0E6570; --brand-dk:#062F36; --brand-soft:#E7F0F0;
+  --gold:#C8791B; --gold-soft:#FDF3E6;
+  --red:#B22B22; --red-soft:#FCEEEC;
+  --green:#166534; --green-soft:#DCFCE7;
+  --line:#DDE5E5; --line-2:#EDF2F2;
+  --r:8px; --r-lg:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:.9375rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.bar{background:var(--brand-dk);color:#CFE0E2;position:sticky;top:0;z-index:40}
+.bar-in{max-width:1500px;margin-inline:auto;padding:0 22px;height:62px;
+  display:flex;align-items:center;gap:14px}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--brand-2);
+  display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.bar b{color:#fff;font-weight:600;letter-spacing:-.02em}
+.bar small{display:block;font-size:.625rem;letter-spacing:.13em;text-transform:uppercase;
+  color:#7FA3A8;font-weight:600;line-height:1.2}
+.bar .who{margin-left:auto;font-size:.8125rem;color:#9FBEC2}
+.bar .out{background:none;border:1px solid rgba(255,255,255,.22);color:#CFE0E2;
+  padding:6px 13px;border-radius:99px;font-size:.8125rem;cursor:pointer}
+.bar .out:hover{background:rgba(255,255,255,.09);color:#fff}
+
+.wrap{max-width:1500px;margin-inline:auto;padding:26px 22px 70px}
+
+/* gate */
+.gate{max-width:430px;margin:11vh auto;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:38px 34px;
+  box-shadow:0 1px 3px rgba(10,31,36,.05)}
+.gate h1{font-size:1.375rem;margin-bottom:7px}
+.gate p{margin:0 0 22px;color:var(--ink-2);font-size:.875rem}
+.gate label{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.gate input{width:100%;padding:11px 13px;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--raise);margin-bottom:15px}
+.gate input:focus{border-color:var(--brand-2);background:#fff;outline:none}
+.btn{background:var(--brand);color:#fff;border:0;padding:11px 20px;
+  border-radius:var(--r);font-weight:600;cursor:pointer;width:100%}
+.btn:hover{background:var(--brand-2)}
+.btn:disabled{opacity:.55;cursor:default}
+.note{margin-top:16px;font-size:.8125rem;padding:11px 13px;border-radius:var(--r);display:none}
+.note.show{display:block}
+.note.ok{background:var(--green-soft);color:var(--green)}
+.note.err{background:var(--red-soft);color:var(--red)}
+.alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);text-align:center}
+.alt button{background:none;border:0;color:var(--brand-2);font-size:.8125rem;
+  cursor:pointer;text-decoration:underline;padding:4px}
+.alt button:hover{color:var(--brand)}
+
+/* stats */
+.stats{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px 17px}
+.stat .k{font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:5px}
+.stat .v{font-size:1.75rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat.alert{background:var(--red-soft);border-color:#F3C9C4}
+.stat.alert .v,.stat.alert .k{color:var(--red)}
+.stat.good .v{color:var(--green)}
+
+/* toolbar */
+.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input,.tools select{padding:8px 12px;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--surface)}
+.tools input[type=search]{min-width:230px}
+.tools .sp{margin-left:auto}
+.gbtn{background:var(--surface);border:1px solid var(--line);padding:8px 15px;
+  border-radius:var(--r);cursor:pointer;font-weight:500}
+.gbtn:hover{border-color:var(--brand-2);color:var(--brand)}
+.gbtn.pri{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.gbtn.pri:hover{background:#A96214;border-color:#A96214;color:#fff}
+.gbtn:disabled{opacity:.5;cursor:default}
+
+/* table */
+.card{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8125rem;white-space:nowrap}
+th{background:var(--raise);text-align:left;padding:11px 13px;font-size:.6875rem;
+  font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--line);position:sticky;top:0}
+td{padding:11px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tbody tr:hover{background:var(--raise)}
+tbody tr.flag{background:#FEF8F7}
+tbody tr.flag:hover{background:var(--red-soft)}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;color:var(--ink-2)}
+.nm{font-weight:600}
+.sub{color:var(--ink-3);font-size:.75rem}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.6875rem;
+  font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.c-green{background:var(--green-soft);color:var(--green)}
+.c-amber{background:var(--gold-soft);color:#78350F}
+.c-red{background:var(--red-soft);color:var(--red)}
+.c-grey{background:#F1F5F9;color:#475569}
+.c-blue{background:#E0F2FE;color:#075985}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.note-cell{white-space:normal;max-width:290px;color:var(--ink-2);font-size:.75rem}
+.empty{padding:56px 22px;text-align:center;color:var(--ink-3)}
+.empty b{display:block;color:var(--ink);font-size:1.0625rem;margin-bottom:5px}
+a.rec{color:var(--brand-2);text-decoration:none;font-size:.75rem}
+a.rec:hover{text-decoration:underline}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ── sign in ─────────────────────────────────────────────────── -->
+<div id="gate" class="gate">
+  <h1>Appointment console</h1>
+  <p id="gsub">Sign in with your clinic email and password.</p>
+
+  <label for="em">Clinic email</label>
+  <input id="em" type="email" autocomplete="email" placeholder="you@northlinehealth.com">
+
+  <div id="pwWrap">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+  </div>
+
+  <button id="go" class="btn">Sign in</button>
+  <div id="gnote" class="note"></div>
+
+  <div class="alt">
+    <button id="toggle" type="button">Email me a one-time link instead</button>
+  </div>
+</div>
+
+<!-- ── console ─────────────────────────────────────────────────── -->
+<div id="app" class="hide">
+  <div class="bar"><div class="bar-in">
+    <div class="mark"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div><b>Northline Health</b><small>Appointment console</small></div>
+    <span class="who" id="who"></span>
+    <button class="out" id="out">Sign out</button>
+  </div></div>
+
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search name, phone, email, reference…">
+      <select id="status">
+        <option value="">All bookings</option>
+        <option value="followup">Needs follow-up</option>
+        <option value="urgent">Urgent flag</option>
+        <option value="confirmed">Confirmed only</option>
+        <option value="uncalled">Awaiting call result</option>
+      </select>
+      <input type="date" id="from" title="From date">
+      <input type="date" id="to" title="To date">
+      <button class="gbtn" id="refresh">Refresh</button>
+      <span class="sp"></span>
+      <button class="gbtn pri" id="xls">Download Excel</button>
+    </div>
+
+    <div class="card">
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th>Reference</th><th>Patient</th><th>Appointment</th>
+            <th>Call</th><th>Attending?</th><th>Flags</th>
+            <th>Follow-up note</th><th>Booked</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty hide"></div>
+    </div>
+    <div id="anote" class="note" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+
+const $ = s => document.querySelector(s);
+let sb = null, token = null;
+
+// ── boot ──────────────────────────────────────────────────────────
+(async function boot(){
+  let cfg;
+  try { cfg = await (await fetch('/api/config')).json(); }
+  catch { return gateErr('Could not reach the server.'); }
+
+  if (!cfg.configured) {
+    return gateErr('Supabase isn\'t configured yet. Set SUPABASE_URL and SUPABASE_ANON_KEY in Vercel, then redeploy.');
+  }
+
+  sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+
+  const { data:{ session } } = await sb.auth.getSession();
+  if (session) return signedIn(session);
+
+  sb.auth.onAuthStateChange((_e, s) => { if (s) signedIn(s); });
+})();
+
+// ── auth ──────────────────────────────────────────────────────────
+//
+// Two modes. Password is the default because Supabase's built-in email
+// sender allows only 2 messages an hour — fine for occasional use, but it
+// will strand you mid-demo. Magic link stays available as a fallback.
+
+let mode = 'password';
+
+$('#toggle').onclick = () => {
+  mode = mode === 'password' ? 'magic' : 'password';
+  const pw = mode === 'password';
+  $('#pwWrap').classList.toggle('hide', !pw);
+  $('#gsub').textContent = pw
+    ? 'Sign in with your clinic email and password.'
+    : "We'll email you a one-time link. No password needed.";
+  $('#go').textContent    = pw ? 'Sign in' : 'Email me a sign-in link';
+  $('#toggle').textContent = pw
+    ? 'Email me a one-time link instead'
+    : 'Use a password instead';
+  $('#gnote').className = 'note';
+};
+
+$('#go').onclick = async () => {
+  const email = $('#em').value.trim();
+  if (!email) return gateErr('Enter your email address.');
+
+  const btn = $('#go');
+  const label = btn.textContent;
+  btn.disabled = true;
+
+  if (mode === 'password') {
+    const password = $('#pw').value;
+    if (!password) { btn.disabled = false; return gateErr('Enter your password.'); }
+
+    btn.textContent = 'Signing in…';
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    btn.disabled = false; btn.textContent = label;
+
+    if (error) {
+      return gateErr(error.message === 'Invalid login credentials'
+        ? 'That email and password combination was not recognised.'
+        : error.message);
+    }
+    if (data.session) signedIn(data.session);
+    return;
+  }
+
+  btn.textContent = 'Sending…';
+  const { error } = await sb.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: window.location.origin + '/admin' }
+  });
+  btn.disabled = false; btn.textContent = label;
+
+  if (error) {
+    return gateErr(/rate limit/i.test(error.message)
+      ? 'Email limit reached — Supabase allows 2 an hour. Use a password instead.'
+      : error.message);
+  }
+  gateOk('Link sent. Check your inbox — it expires in an hour.');
+};
+
+['#em', '#pw'].forEach(s =>
+  $(s).addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); }));
+
+async function signedIn(session){
+  token = session.access_token;
+  $('#who').textContent = session.user.email;
+  $('#gate').classList.add('hide');
+  $('#app').classList.remove('hide');
+  load();
+}
+
+$('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+// ── data ──────────────────────────────────────────────────────────
+function params(){
+  const p = new URLSearchParams();
+  const q = $('#q').value.trim(), s = $('#status').value,
+        f = $('#from').value, t = $('#to').value;
+  if (q) p.set('q', q);
+  if (s) p.set('status', s);
+  if (f) p.set('from', f);
+  if (t) p.set('to', t);
+  return p;
+}
+
+async function load(){
+  appNote('');
+  const r = await fetch('/api/bookings?' + params(), {
+    headers: { Authorization: 'Bearer ' + token }
+  });
+
+  if (r.status === 403) {
+    const j = await r.json().catch(()=>({}));
+    return appErr(j.message || 'Your account is not on the admin allowlist.');
+  }
+  if (!r.ok) return appErr('Could not load bookings.');
+
+  const { rows, stats } = await r.json();
+  renderStats(stats);
+  renderRows(rows);
+}
+
+['#refresh'].forEach(s => $(s).onclick = load);
+['#status','#from','#to'].forEach(s => $(s).onchange = load);
+let deb; $('#q').oninput = () => { clearTimeout(deb); deb = setTimeout(load, 350); };
+
+// ── excel ─────────────────────────────────────────────────────────
+$('#xls').onclick = async () => {
+  const b = $('#xls');
+  b.disabled = true; b.textContent = 'Building…';
+  try {
+    const r = await fetch('/api/export?' + params(), {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (!r.ok) throw new Error('export failed');
+
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), {
+      href: url,
+      download: `northline-appointments-${new Date().toISOString().slice(0,10)}.xlsx`
+    });
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  } catch {
+    appErr('Could not build the Excel file.');
+  }
+  b.disabled = false; b.textContent = 'Download Excel';
+};
+
+// ── render ────────────────────────────────────────────────────────
+function renderStats(s){
+  const cards = [
+    ['Bookings', s.total, ''],
+    ['Confirmed', s.confirmed, s.confirmed ? 'good' : ''],
+    ['Unconfirmed', s.unconfirmed, ''],
+    ['No answer', s.no_answer, ''],
+    ['Reschedules', s.reschedule, ''],
+    ['Cancellations', s.cancelled, ''],
+    ['Needs action', s.needs_action, s.needs_action ? 'alert' : ''],
+    ['Urgent', s.urgent, s.urgent ? 'alert' : ''],
+    ['Call spend', '$' + (s.call_spend || 0).toFixed(2), ''],
+  ];
+  $('#stats').innerHTML = cards.map(([k,v,cls]) =>
+    `<div class="stat ${cls}"><div class="k">${k}</div><div class="v tnum">${v}</div></div>`
+  ).join('');
+}
+
+const ATTEND = {
+  'Confirmed':        'c-green',
+  'Wants reschedule': 'c-amber',
+  'Cancelling':       'c-red',
+  'Wrong number':     'c-red',
+  'Refused':          'c-red',
+  'Unconfirmed':      'c-grey',
+  'Unknown':          'c-grey',
+};
+const CALL = {
+  'Answered':        'c-green',
+  'Voicemail':       'c-amber',
+  'No answer':       'c-red',
+  'Awaiting result': 'c-blue',
+  'Not called':      'c-grey',
+};
+
+function renderRows(rows){
+  const tb = $('#rows'), empty = $('#empty');
+
+  if (!rows.length) {
+    tb.innerHTML = '';
+    empty.classList.remove('hide');
+    empty.innerHTML = '<b>Nothing here yet</b>Bookings appear the moment someone confirms on the site.';
+    return;
+  }
+  empty.classList.add('hide');
+
+  tb.innerHTML = rows.map(r => {
+    const flags = [
+      r.urgent_flag              ? '<span class="chip c-red">URGENT</span>' : '',
+      r.clinical_question_raised ? '<span class="chip c-amber">Clinical Q</span>' : '',
+      r.reschedule_requested     ? '<span class="chip c-amber">Reschedule</span>' : '',
+      r.cancel_requested         ? '<span class="chip c-red">Cancel</span>' : '',
+    ].filter(Boolean).join(' ') || '<span class="sub">—</span>';
+
+    return `<tr class="${r.urgent_flag ? 'flag' : ''}">
+      <td><span class="ref">${esc(r.reference)}</span></td>
+      <td>
+        <div class="nm">${esc(r.patient_name)}</div>
+        <div class="sub">${esc(r.phone)}${r.email ? ' · ' + esc(r.email) : ''}</div>
+        ${r.callback_number ? `<div class="sub">callback: ${esc(r.callback_number)}</div>` : ''}
+      </td>
+      <td>
+        <div>${esc(r.doctor_name || '—')}</div>
+        <div class="sub">${esc(r.appointment_date || '')} ${esc(r.appointment_time || '')}</div>
+      </td>
+      <td><span class="chip ${CALL[r.call_result] || 'c-grey'}">${esc(r.call_result)}</span></td>
+      <td><span class="chip ${ATTEND[r.attendance] || 'c-grey'}">${esc(r.attendance)}</span></td>
+      <td>${flags}</td>
+      <td class="note-cell">${esc(r.followup_note || '')}</td>
+      <td class="sub tnum">${fmt(r.booked_at)}</td>
+      <td>${r.recording_url ? `<a class="rec" href="${esc(r.recording_url)}" target="_blank" rel="noopener">Recording</a>` : ''}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── util ──────────────────────────────────────────────────────────
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmt(iso){
+  if (!iso) return '';
+  const d = new Date(iso);
+  return isNaN(d) ? '' : d.toLocaleString(undefined,
+    { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+}
+function gateOk(m){ const n=$('#gnote'); n.className='note show ok'; n.textContent=m; }
+function gateErr(m){ const n=$('#gnote'); n.className='note show err'; n.textContent=m; }
+function appErr(m){ const n=$('#anote'); n.className='note show err'; n.textContent=m; }
+function appNote(m){ const n=$('#anote'); n.className='note'; n.textContent=m||''; }
+</script>
+</body>
+</html>

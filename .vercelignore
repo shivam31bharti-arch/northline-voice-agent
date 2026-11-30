@@ -1,0 +1,17 @@
+# Keep internal docs out of the public deployment.
+# Without this, DEPLOY.md and friends are readable at
+# https://your-app.vercel.app/DEPLOY.md — no secrets in them,
+# but the agent id and internal notes don't need to be public.
+
+*.md
+!index.html
+
+.env.example
+.gitignore
+
+# The schema exposes the table structure AND seeds an admin email.
+# It's a setup artefact, not something the deployment needs to serve.
+supabase/
+
+# Vercel installs from package.json — no need to upload these.
+node_modules/

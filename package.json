@@ -1,0 +1,14 @@
+{
+  "name": "northline-health-demo",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo clinic booking site with an AI confirmation call. Static frontend, Supabase backend, and an owner dashboard with Excel export.",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "exceljs": "^4.4.0"
+  }
+}

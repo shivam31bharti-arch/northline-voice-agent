@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northline Health — Best Multi-Specialty Hospital Care</title>
+<meta name="description" content="18 specialties, 240 physicians, 24/7 emergency care. Book online and our scheduling assistant calls to confirm within the minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F4F6F6; --surface:#FFFFFF; --raise:#FAFBFB;
+  --ink:#0A1F24; --ink-2:#46595E; --ink-3:#7C8B8F;
+  --brand:#0C4F58; --brand-2:#0E6570; --brand-dk:#062F36; --brand-soft:#E7F0F0;
+  --gold:#C8791B; --gold-2:#A96214; --gold-soft:#FDF3E6;
+  --red:#B22B22; --red-soft:#FCEEEC;
+  --line:#DDE5E5; --line-2:#EDF2F2;
+  --r:8px; --r-lg:14px; --maxw:1200px;
+  --s--1:clamp(.8125rem,.79rem + .1vw,.875rem);
+  --s-0:clamp(.9375rem,.92rem + .1vw,1rem);
+  --s-1:clamp(1.125rem,1.06rem + .28vw,1.3125rem);
+  --s-2:clamp(1.625rem,1.42rem + .9vw,2.25rem);
+  --s-3:clamp(2.25rem,1.75rem + 2.2vw,3.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:var(--s-0);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.12}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:22px}
+.tnum{font-variant-numeric:tabular-nums}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:#fff;padding:12px 20px;z-index:300}
+.skip:focus{left:0;top:0}
+
+/* emergency strip */
+.emerg{background:var(--brand-dk);color:#CFE0E2;font-size:.8125rem}
+.emerg-in{max-width:var(--maxw);margin-inline:auto;padding:9px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.emerg b{color:#fff;font-weight:600}
+.emerg .sep{width:1px;height:13px;background:rgba(255,255,255,.2)}
+.emerg a{text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:500}
+.emerg a:hover{color:var(--gold)}
+.blink{width:7px;height:7px;border-radius:50%;background:#E5533F;animation:bl 2s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:700px){.emerg .hide-s{display:none}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin-inline:auto;padding:0 22px;height:70px;display:flex;align-items:center;gap:34px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:19px;height:19px;stroke:#fff}
+.brand-t{display:block;font-weight:700;letter-spacing:-.03em;font-size:1.0625rem;line-height:1.15}
+.brand-s{display:block;font-size:.625rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;line-height:1.2;margin-top:1px}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--ink-2);font-size:var(--s--1);font-weight:500;padding:8px 0}
+.nav-links a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r);border:1px solid transparent;
+  cursor:pointer;text-decoration:none;font-weight:600;font-size:var(--s--1);padding:11px 20px;min-height:44px;
+  transition:background .15s,border-color .15s,color .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:var(--gold-2)}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:var(--brand-dk)}
+.btn-out{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-out:hover{border-color:var(--brand);color:var(--brand)}
+.btn-wht{background:#fff;color:var(--brand);border-color:#fff}
+.btn-lg{padding:14px 26px;min-height:52px;font-size:var(--s-0)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:980px){.nav-links{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--brand-dk) 0%,var(--brand) 55%,var(--brand-2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.07),transparent 68%);pointer-events:none}
+.hero-in{max-width:var(--maxw);margin-inline:auto;padding:clamp(44px,5vw,72px) 22px clamp(52px,5vw,76px);
+  display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,4vw,64px);align-items:start;position:relative;z-index:1}
+@media(max-width:960px){.hero-in{grid-template-columns:1fr;gap:36px}}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  border-radius:100px;padding:6px 14px;font-size:.75rem;font-weight:600;letter-spacing:.03em;margin-bottom:22px}
+.hero h1{font-size:var(--s-3);max-width:15ch;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:#F2B366;font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.ticks{margin-top:28px;display:grid;gap:11px;max-width:44ch}
+.tick{display:flex;gap:11px;align-items:flex-start;font-size:var(--s-0);color:#D6E5E7;line-height:1.45}
+.tick svg{width:19px;height:19px;flex-shrink:0;margin-top:2px;stroke:#F2B366}
+.pile{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pile-imgs{display:flex}
+.pile-imgs img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 22%;
+  border:2.5px solid var(--brand);margin-left:-13px;background:var(--brand-soft)}
+.pile-imgs img:first-child{margin-left:0}
+.pile-txt{font-size:var(--s--1);color:#C6DBDD;line-height:1.4}
+.pile-txt b{color:#fff;display:block;font-weight:600}
+.creds{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;gap:26px;flex-wrap:wrap}
+.cred b{display:block;font-family:Newsreader,Georgia,serif;font-size:1.75rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.cred span{display:block;font-size:.75rem;color:#9FBABD;margin-top:5px;letter-spacing:.02em}
+
+/* hero booking card */
+.bookcard{background:var(--surface);border-radius:var(--r-lg);padding:26px;color:var(--ink);box-shadow:0 22px 50px -14px rgba(6,47,54,.42)}
+.bc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:5px}
+.bc-h h2{font-size:1.25rem}
+.bc-badge{background:var(--gold-soft);color:var(--gold-2);font-size:.6875rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:5px 10px;border-radius:100px;flex-shrink:0}
+.bc-sub{font-size:var(--s--1);color:var(--ink-2);margin-bottom:20px;line-height:1.5}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:.75rem;font-weight:600;margin-bottom:6px;color:var(--ink-2);letter-spacing:.01em}
+.fld input,.fld select{width:100%;padding:12px 14px;font-size:16px;background:var(--raise);border:1px solid var(--line);
+  border-radius:var(--r);min-height:48px;transition:border-color .15s,box-shadow .15s}
+.fld input:hover,.fld select:hover{border-color:var(--ink-3)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tel-row{display:flex;gap:8px}.tel-row select{width:104px;flex-shrink:0}
+.err{font-size:.75rem;color:var(--red);margin-top:5px;display:none}
+.fld.bad input{border-color:var(--red);background:var(--red-soft)}
+.fld.bad .err{display:block}
+.bc-note{margin-top:14px;font-size:.75rem;color:var(--ink-3);line-height:1.5;display:flex;gap:8px}
+.bc-note svg{width:15px;height:15px;flex-shrink:0;margin-top:1px;stroke:var(--brand)}
+
+/* trust band */
+.trust{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust-in{max-width:var(--maxw);margin-inline:auto;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.trust-in{grid-template-columns:repeat(2,1fr)}}
+.tr{padding:26px 24px 26px 0;border-right:1px solid var(--line-2)}
+.tr:last-child{border-right:0}
+@media(max-width:820px){.tr:nth-child(2n){border-right:0}.tr{border-bottom:1px solid var(--line-2)}}
+.tr b{display:block;font-family:Newsreader,Georgia,serif;font-size:1.875rem;font-weight:500;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.tr span{display:block;font-size:var(--s--1);color:var(--ink-2);margin-top:8px;line-height:1.4}
+
+/* sections */
+.sec{padding:clamp(54px,6vw,88px) 0}
+.sec-w{background:var(--surface);border-block:1px solid var(--line)}
+.head{max-width:60ch;margin-bottom:38px}
+.kick{display:inline-flex;align-items:center;gap:9px;font-size:.6875rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--gold-2);margin-bottom:15px}
+.kick::before{content:"";width:20px;height:2px;background:var(--gold)}
+.head h2{font-size:var(--s-2)}
+.head p{margin-top:14px;color:var(--ink-2);font-size:var(--s-1);line-height:1.5}
+
+/* specialties */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.sp{background:var(--surface);padding:24px 20px 22px;text-align:left;border:0;cursor:pointer;
+  transition:background .18s;display:flex;flex-direction:column;gap:15px;min-height:158px;position:relative}
+.sp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.sp:hover{background:var(--brand-soft)}
+.sp:hover::after{transform:scaleX(1)}
+.sp img{width:52px;height:52px;object-fit:contain;display:block;transition:transform .22s}
+.sp:hover img{transform:scale(1.06)}
+.sp b{font-size:.9375rem;font-weight:600;letter-spacing:-.018em;display:block;line-height:1.3}
+.sp span{font-size:.75rem;color:var(--ink-3);margin-top:4px;display:block}
+
+/* doctors */
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:8px 16px;min-height:42px;
+  cursor:pointer;font-size:var(--s--1);color:var(--ink-2);transition:all .15s;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(336px,1fr));gap:20px;align-items:stretch}
+.doc{background:var(--surface);border:1px solid #D3DEDE;border-radius:18px;padding:22px 22px 20px;display:flex;
+  flex-direction:column;position:relative;isolation:isolate;
+  box-shadow:0 1px 2px rgba(6,47,54,.05),0 6px 16px -10px rgba(6,47,54,.16);
+  transition:border-color .22s,box-shadow .22s,transform .22s}
+.doc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(244,246,246,.5))}
+.doc:hover{border-color:#A9C4C6;box-shadow:0 2px 4px rgba(6,47,54,.06),0 20px 40px -20px rgba(6,47,54,.34);
+  transform:translateY(-3px)}
+.doc-t{display:flex;gap:16px;align-items:flex-start}
+.av{width:92px;height:92px;border-radius:14px;flex-shrink:0;object-fit:cover;object-position:center 22%;
+  display:block;background:var(--brand-soft);
+  box-shadow:0 0 0 1px rgba(10,31,36,.09),0 0 0 4px var(--surface),0 4px 14px -5px rgba(10,31,36,.3)}
+.av-s{width:46px;height:46px;border-radius:10px;box-shadow:0 0 0 1px rgba(10,31,36,.1)}
+.doc-hd{min-width:0;padding-top:2px}
+.doc-n{font-weight:600;font-size:1.0625rem;letter-spacing:-.022em;line-height:1.25}
+.doc-c{font-size:.75rem;color:var(--ink-3);margin-top:3px;letter-spacing:.02em;font-weight:500}
+.rate{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:.75rem;color:var(--ink-2)}
+.rate svg{width:13px;height:13px;fill:var(--gold);stroke:none;flex-shrink:0}
+.rate b{font-weight:600;color:var(--ink)}
+.avail{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.6875rem;font-weight:600;color:#1B7A4B;
+  letter-spacing:.01em}
+.avail::before{content:"";width:6px;height:6px;border-radius:50%;background:#22A05F;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(34,160,95,.16)}
+.pill{display:inline-block;margin-top:16px;font-size:.6875rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-soft);padding:5px 11px;border-radius:5px;align-self:flex-start}
+.doc-b{margin-top:12px;font-size:var(--s--1);color:var(--ink-2);line-height:1.55}
+/* recessed meta panel — reads far cleaner than stacked divider rules */
+.doc-m{margin-top:16px;background:#F5F8F8;border:1px solid #E4ECEC;border-radius:11px;
+  padding:13px 15px;display:grid;gap:0}
+.mr{display:flex;justify-content:space-between;gap:14px;font-size:.8125rem;padding:6px 0;
+  border-bottom:1px solid #E9EFEF}
+.mr:last-child{border-bottom:0}
+.mr:first-child{padding-top:0}.mr:last-child{padding-bottom:0}
+.mr span:first-child{color:var(--ink-3);flex-shrink:0}
+.mr span:last-child{text-align:right;color:var(--ink-2);font-weight:500}
+.doc-f{margin-top:auto;padding-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.fee{font-family:Newsreader,Georgia,serif;font-size:1.5rem;font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
+.fee small{font-family:Inter,sans-serif;font-size:.6875rem;color:var(--ink-3);margin-left:5px;font-weight:500}
+.nx{font-size:.75rem;color:var(--gold-2);font-weight:600;margin-top:7px}
+.empty{padding:52px 0;text-align:center;color:var(--ink-3)}
+
+/* conditions table */
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--s--1)}
+.tbl th{text-align:left;padding:15px 20px;background:var(--brand-dk);color:#fff;font-weight:600;font-size:.75rem;
+  letter-spacing:.06em;text-transform:uppercase}
+.tbl td{padding:16px 20px;border-top:1px solid var(--line-2);vertical-align:top;line-height:1.5}
+.tbl tr:hover td{background:var(--raise)}
+.tbl td:first-child{font-weight:600;color:var(--ink);width:26%}
+.tbl td:nth-child(2){color:var(--brand);font-weight:500;width:32%}
+.tbl td:last-child{color:var(--ink-2)}
+@media(max-width:760px){
+  .tbl thead{display:none}
+  .tbl tr{display:block;border-top:1px solid var(--line-2);padding:14px 0}
+  .tbl td{display:block;border:0;padding:4px 18px;width:auto!important}
+  .tbl td:first-child{font-size:1rem}
+}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden}
+@media(max-width:840px){.steps{grid-template-columns:1fr}}
+.st{background:var(--surface);padding:32px 28px}
+.st-n{font-family:Newsreader,Georgia,serif;font-size:1.625rem;font-weight:500;color:var(--gold);line-height:1}
+.st h3{margin-top:16px;font-size:1.0625rem}
+.st p{margin-top:10px;font-size:var(--s--1);color:var(--ink-2);line-height:1.6}
+.guard{margin-top:26px;padding:20px 22px;background:var(--red-soft);border:1px solid #F2D5D1;border-radius:var(--r);
+  font-size:var(--s--1);color:#6E241D;line-height:1.6}
+.guard b{color:var(--red)}
+
+/* cost band */
+.band{background:linear-gradient(140deg,var(--brand) 0%,var(--brand-dk) 100%);color:#fff;border-radius:var(--r-lg);
+  padding:clamp(34px,4vw,52px);display:grid;grid-template-columns:1.4fr auto;gap:32px;align-items:center}
+@media(max-width:820px){.band{grid-template-columns:1fr}}
+.band h2{font-size:var(--s-2);max-width:20ch}
+.band p{margin-top:14px;color:#B9D0D3;max-width:52ch;line-height:1.55}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q summary{list-style:none;padding:22px 0;display:flex;justify-content:space-between;gap:20px;
+  align-items:center;cursor:pointer;font-weight:600;font-size:var(--s-0);letter-spacing:-.015em;min-height:56px}
+.q summary::-webkit-details-marker,.q summary::marker{display:none;content:""}
+.q summary:hover{color:var(--brand)}
+.q svg{width:19px;height:19px;flex-shrink:0;stroke:var(--brand);transition:transform .22s}
+.q[open] svg{transform:rotate(45deg)}
+.q .a{padding:0 0 22px;color:var(--ink-2);font-size:var(--s--1);line-height:1.65;max-width:72ch;display:none}
+.q[open] .a{display:block}
+
+/* footer */
+.foot{background:var(--brand-dk);color:#9FB6B9;padding:56px 0 30px;font-size:var(--s--1)}
+.foot-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.11)}
+@media(max-width:820px){.foot-g{grid-template-columns:1fr 1fr}}
+.foot .brand-t,.foot .brand-s{color:#fff}
+.foot h4{margin:0 0 13px;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:#6F888C;font-weight:700}
+.foot a,.foot .fp{display:block;text-decoration:none;margin-bottom:9px;color:#9FB6B9;line-height:1.5}
+.foot a:hover{color:#fff}
+.disc{margin-top:22px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:var(--r);color:#8FA6AA;line-height:1.6;font-size:.8125rem}
+.foot-b{padding-top:24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.8125rem;color:#6F888C}
+
+/* sticky mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:65;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:9px}
+.sticky .btn{flex:1}
+@media(max-width:760px){.sticky{display:flex}body{padding-bottom:76px}}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(6,47,54,.5);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--ground);z-index:100;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column}
+.drw.on{transform:none}
+.dh{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface)}
+.dh-s{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.dh-t{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin-top:3px}
+.x{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);cursor:pointer;
+  display:grid;place-items:center;flex-shrink:0;color:var(--ink-2)}
+.x:hover{border-color:var(--brand);color:var(--brand)}
+.bar{height:3px;background:var(--line-2);display:flex}
+.bar i{background:var(--gold);transition:width .3s}
+.db{flex:1;overflow-y:auto;padding:26px;-webkit-overflow-scrolling:touch}
+.df{padding:18px 26px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;background:var(--surface)}
+.df .btn{flex:1}
+.pane{display:none}.pane.on{display:block;animation:fd .25s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pick{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:13px;min-height:44px;transition:all .15s}
+.pick:hover{border-color:var(--brand)}
+.pick[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.pk-n{font-weight:600;font-size:.9375rem;letter-spacing:-.015em}
+.pk-s{font-size:.75rem;color:var(--ink-3);margin-top:2px}
+.pk-r{margin-left:auto;text-align:right;flex-shrink:0}
+.days{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px;margin-bottom:20px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 5px;min-width:64px;
+  min-height:64px;cursor:pointer;text-align:center;flex-shrink:0;transition:all .15s}
+.day:hover{border-color:var(--brand)}
+.day[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.day b{display:block;font-size:1.0625rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.day span{font-size:.625rem;text-transform:uppercase;letter-spacing:.07em;opacity:.7}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+.time{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:11px 5px;min-height:46px;
+  cursor:pointer;font-size:.875rem;font-variant-numeric:tabular-nums;transition:all .15s}
+.time:hover:not(:disabled){border-color:var(--brand)}
+.time[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.time:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.pay{display:grid;gap:8px}
+.po{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;transition:all .15s;min-height:44px}
+.po:hover{border-color:var(--brand)}
+.po input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--brand);flex-shrink:0}
+.po:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.po>span:last-child{display:flex;flex-direction:column;min-width:0}
+.po-t{display:block;font-weight:600;font-size:.9375rem}
+.po-d{display:block;font-size:.75rem;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-bottom:18px}
+.sr{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:.875rem;border-bottom:1px solid var(--line-2)}
+.sr:last-child{border:0;padding-bottom:0}.sr:first-child{padding-top:0}
+.sr span:first-child{color:var(--ink-3);flex-shrink:0}
+.sr span:last-child{font-weight:600;text-align:right}
+.done{text-align:center;padding:22px 0}
+.di{width:64px;height:64px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 22px}
+.di svg{width:28px;height:28px}
+.done h3{font-size:1.375rem;font-family:Newsreader,Georgia,serif;font-weight:500}
+.done p{margin-top:12px;color:var(--ink-2);font-size:var(--s--1);line-height:1.6;max-width:38ch;margin-inline:auto}
+.ref{margin-top:20px;display:inline-block;padding:8px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:100px;font-size:.8125rem;font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:600}
+.dn{margin-top:22px;padding:15px 17px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  font-size:.8125rem;color:var(--ink-2);text-align:left;line-height:1.6}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="emerg">
+  <div class="emerg-in">
+    <span class="blink" aria-hidden="true"></span>
+    <b>24/7 Emergency &amp; Trauma</b>
+    <span class="sep hide-s" aria-hidden="true"></span>
+    <a href="tel:+15550142911">Emergency (555) 014-2911</a>
+    <span class="sep hide-s" aria-hidden="true"></span>
+    <span class="hide-s">Ambulance dispatch in under 12 minutes</span>
+    <a href="tel:+15550142200" style="margin-left:auto">Main desk (555) 014-2200</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>
+      <span><span class="brand-t">Northline Health</span><span class="brand-s">Multi-Specialty</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#specialties">Specialties</a><a href="#doctors">Our doctors</a>
+      <a href="#conditions">Treatments</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    </div>
+    <button class="btn btn-gold" data-book>Book appointment</button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="tag">✦ Accredited multi-specialty care since 1994</span>
+      <h1>The specialist you need, <em>confirmed by a real call</em> in under a minute.</h1>
+      <div class="ticks">
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>240 board-certified physicians across 18 specialties</span></div>
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Robotic-assisted and minimally invasive surgical programs</span></div>
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Same-week appointments in most specialties</span></div>
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>24/7 emergency, critical care and Level II trauma</span></div>
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Transparent pricing and insurance verification up front</span></div>
+      </div>
+      <div class="pile">
+        <span class="pile-imgs" aria-hidden="true">
+          <img src="img/d2.jpg" width="44" height="44" alt=""><img src="img/d8.jpg" width="44" height="44" alt="">
+          <img src="img/d4.jpg" width="44" height="44" alt=""><img src="img/d10.jpg" width="44" height="44" alt="">
+          <img src="img/d6.jpg" width="44" height="44" alt=""><img src="img/d9.jpg" width="44" height="44" alt="">
+        </span>
+        <span class="pile-txt"><b>240 board-certified physicians</b>Rated 4.8/5 across 11,200 patient reviews</span>
+      </div>
+      <div class="creds">
+        <div class="cred"><b>32</b><span>Years of care</span></div>
+        <div class="cred"><b>240</b><span>Physicians</span></div>
+        <div class="cred"><b>18</b><span>Specialties</span></div>
+        <div class="cred"><b>41s</b><span>Avg. confirmation</span></div>
+      </div>
+    </div>
+
+    <div class="bookcard">
+      <div class="bc-h"><h2>Request an appointment</h2><span class="bc-badge">No wait</span></div>
+      <p class="bc-sub">Fill this in and our scheduling assistant calls you within the minute to confirm. No portal login, no callback queue.</p>
+      <div class="fld" id="h-name-f"><label for="h-name">Full name</label>
+        <input id="h-name" type="text" autocomplete="name" placeholder="Jordan Ellis" spellcheck="false">
+        <div class="err">Please enter your name.</div></div>
+      <div class="fld" id="h-phone-f"><label for="h-phone">Mobile number</label>
+        <div class="tel-row">
+          <select id="h-cc" aria-label="Country code">
+            <option value="+1" selected>+1 US</option><option value="+44">+44 UK</option>
+            <option value="+91">+91 IN</option><option value="+61">+61 AU</option>
+            <option value="+971">+971 AE</option><option value="+65">+65 SG</option></select>
+          <input id="h-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="555 014 2200" spellcheck="false">
+        </div><div class="err">Please enter a valid mobile number.</div></div>
+      <div class="fld"><label for="h-spec">Which specialty?</label>
+        <select id="h-spec"><option value="">Not sure — help me choose</option></select></div>
+      <button class="btn btn-gold btn-lg" id="h-go" style="width:100%">Continue to available slots</button>
+      <div class="bc-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Your number is used only for the confirmation call. Demo site — no data is stored.</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="trust">
+  <div class="trust-in">
+    <div class="tr"><b>32 yrs</b><span>Continuous multi-specialty accreditation</span></div>
+    <div class="tr"><b>18,400</b><span>Procedures performed last year</span></div>
+    <div class="tr"><b>96%</b><span>Patients seen within their booked window</span></div>
+    <div class="tr"><b>4.8/5</b><span>Average rating across 11,200 reviews</span></div>
+  </div>
+</section>
+
+<section class="sec sec-w" id="specialties">
+  <div class="wrap">
+    <div class="head"><span class="kick">Centres of excellence</span>
+      <h2>Eighteen specialties, one campus</h2>
+      <p>Pick a department to see the physicians taking new patients this week.</p></div>
+    <div class="spec-grid" id="specGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="doctors">
+  <div class="wrap">
+    <div class="head"><span class="kick">Our physicians</span>
+      <h2>Meet the doctors</h2>
+      <p>Every physician here is board-certified and accepting new patients. Training, class year and years in practice are listed because they're what people actually choose on.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by specialty"></div>
+    <div class="docs" id="docs"></div>
+    <div class="empty" id="empty" hidden>No physicians in that specialty right now.</div>
+  </div>
+</section>
+
+<section class="sec sec-w" id="conditions">
+  <div class="wrap">
+    <div class="head"><span class="kick">Conditions &amp; treatments</span>
+      <h2>What we treat</h2>
+      <p>If you're not sure which department you need, find your condition here — booking will route you to the right specialist.</p></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th scope="col">Condition</th><th scope="col">Treatment or procedure</th><th scope="col">Department</th></tr></thead>
+        <tbody id="condRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head"><span class="kick">How booking works</span>
+      <h2>Three steps, about a minute</h2>
+      <p>Most hospitals email a confirmation and hope you read it. We'd rather call and hear you say yes.</p></div>
+    <div class="steps">
+      <div class="st"><div class="st-n">01</div><h3>Choose your doctor and slot</h3>
+        <p>Filter by specialty or condition, see genuine availability, and choose whether to pay online now or at the front desk.</p></div>
+      <div class="st"><div class="st-n">02</div><h3>Your phone rings</h3>
+        <p>Within about a minute our scheduling assistant calls and reads the appointment back — doctor, day, time and fee. You confirm it's right.</p></div>
+      <div class="st"><div class="st-n">03</div><h3>It's locked in</h3>
+        <p>Say yes and you're booked. If anything's off, the front desk calls you back within the hour. No portal logins, no email chains.</p></div>
+    </div>
+    <div class="guard"><b>Where the assistant stops:</b> it handles scheduling and nothing else. It will not discuss symptoms, medications, test results or whether something is serious — it says so plainly and hands you to a clinician. Anything urgent gets an immediate instruction to call 911. That boundary is deliberate and hard-coded.</div>
+  </div>
+</section>
+
+<section class="sec sec-w">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Know the cost before you arrive</h2>
+        <p>We verify your insurance and give you a written estimate before the appointment — not a surprise bill six weeks later. Self-pay rates are published for every specialty.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-wht btn-lg" data-book>Get an estimate</button>
+        <a class="btn btn-lg" href="tel:+15550142200" style="border-color:rgba(255,255,255,.35);color:#fff">Call the desk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="kick">Common questions</span><h2>Frequently asked</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a class="brand" href="#" style="margin-bottom:15px">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>
+          <span><span class="brand-t">Northline Health</span><span class="brand-s">Multi-Specialty</span></span></a>
+        <p class="fp">1420 Kestrel Avenue, Suite 300</p>
+        <p class="fp">Outpatient: Mon–Fri 8:00–18:00, Sat 9:00–13:00</p>
+        <p class="fp">Emergency: always open</p>
+      </div>
+      <div><h4>Specialties</h4><a href="#specialties">Cardiology</a><a href="#specialties">Oncology</a><a href="#specialties">Neurology</a><a href="#specialties">Orthopedics</a><a href="#specialties">Pediatrics</a></div>
+      <div><h4>Patients</h4><a href="#doctors">Find a doctor</a><a href="#conditions">Conditions treated</a><a href="#how">How booking works</a><a href="#faq">FAQ</a></div>
+      <div><h4>Contact</h4><a href="tel:+15550142200">(555) 014-2200</a><a href="tel:+15550142911">Emergency (555) 014-2911</a><p class="fp">hello@northlinehealth.example</p></div>
+    </div>
+    <div class="disc"><strong style="color:#fff">Demonstration site.</strong> Northline Health is a fictional hospital built to demonstrate an AI scheduling workflow. All physicians, credentials, statistics and availability shown here are invented. Nothing on this site is medical advice. In a real emergency, call 911.</div>
+    <div class="foot-b"><span>© 2026 Northline Health — demo</span><span>Business use-case demonstration</span></div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-out" href="tel:+15550142200">Call desk</a>
+  <button class="btn btn-gold" data-book>Book appointment</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dhT" aria-hidden="true">
+  <div class="dh"><div><div class="dh-s" id="dhS">Step 1 of 4</div><div class="dh-t" id="dhT">Choose a physician</div></div>
+    <button class="x" id="dX" aria-label="Close booking"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="bar"><i id="dBar" style="width:25%"></i></div>
+  <div class="db" id="dB">
+    <div class="pane on" data-pane="0"><div id="pickDocs"></div></div>
+    <div class="pane" data-pane="1"><div class="days" id="days" role="group" aria-label="Choose a date"></div><div class="times" id="times" role="group" aria-label="Choose a time"></div></div>
+    <div class="pane" data-pane="2">
+      <div class="fld" id="f-name"><label for="i-name">Full name</label><input id="i-name" type="text" autocomplete="name" placeholder="Jordan Ellis" spellcheck="false"><div class="err">Please enter your full name.</div></div>
+      <div class="fld" id="f-phone"><label for="i-phone">Mobile number</label>
+        <div class="tel-row"><select id="i-cc" aria-label="Country code"><option value="+1" selected>+1 US</option><option value="+44">+44 UK</option><option value="+91">+91 IN</option><option value="+61">+61 AU</option><option value="+971">+971 AE</option><option value="+65">+65 SG</option></select>
+        <input id="i-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="555 014 2200" spellcheck="false"></div>
+        <div class="bc-note" style="margin-top:8px"><span>This is the number our assistant will call to confirm.</span></div>
+        <div class="err">Please enter a valid mobile number.</div></div>
+      <div class="fld" id="f-email"><label for="i-email">Email</label><input id="i-email" type="email" inputmode="email" autocomplete="email" placeholder="jordan@example.com" spellcheck="false"><div class="err">Please enter a valid email address.</div></div>
+      <div class="fld"><label>Payment</label><div class="pay">
+        <label class="po"><input type="radio" name="pay" value="Online — card" checked><span><span class="po-t">Pay online now</span><span class="po-d">Card payment at booking. Test mode — nothing is charged.</span></span></label>
+        <label class="po"><input type="radio" name="pay" value="At the hospital"><span><span class="po-t">Pay at the hospital</span><span class="po-d">Settle at the front desk. Card, cash or insurance.</span></span></label>
+      </div></div>
+    </div>
+    <div class="pane" data-pane="3"><div class="sum" id="sum"></div>
+      <div class="guard" style="margin-top:0;background:var(--brand-soft);border-color:#C9DEDE;color:#0A3B42">Once you confirm, our scheduling assistant calls within about a minute to read these details back. It takes under ninety seconds.</div></div>
+    <div class="pane" data-pane="4"><div class="done">
+      <div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 id="dTitle">Your phone is about to ring</h3><p id="dMsg"></p>
+      <div class="ref" id="dRef"></div><div class="dn" id="dNote"></div></div></div>
+  </div>
+  <div class="df" id="dF"><button class="btn btn-out" id="dBack">Back</button><button class="btn btn-gold" id="dNext" disabled>Continue</button></div>
+</aside>
+
+<script>
+const DOCTORS=[
+ {id:'d1',name:'Elena Marsh',cred:'MD, FACP',spec:'Internal Medicine',school:'Johns Hopkins School of Medicine',yr:2009,exp:16,langs:'English, Spanish',fee:180,rt:4.9,rv:412,bio:'Preventive care, hypertension and long-term management of complex chronic disease.'},
+ {id:'d2',name:'Rajiv Anand',cred:'MD, FACC',spec:'Cardiology',school:'University of Michigan Medical School',yr:2005,exp:20,langs:'English, Hindi',fee:320,rt:4.9,rv:688,bio:'Interventional cardiology, arrhythmia and heart failure management.'},
+ {id:'d3',name:'Naomi Feldman',cred:'MD, FAAD',spec:'Dermatology',school:'Icahn School of Medicine at Mount Sinai',yr:2012,exp:13,langs:'English',fee:250,rt:4.8,rv:337,bio:'Medical dermatology, skin cancer screening and Mohs micrographic surgery.'},
+ {id:'d4',name:'Marcus Obi',cred:'MD, FAAP',spec:'Pediatrics',school:'Emory University School of Medicine',yr:2011,exp:14,langs:'English, French',fee:160,rt:5.0,rv:521,bio:'Newborn through adolescent care, asthma and developmental screening.'},
+ {id:'d5',name:'Sofia Lindqvist',cred:'MD',spec:'Orthopedics',school:'Northwestern Feinberg School of Medicine',yr:2007,exp:18,langs:'English, Swedish',fee:340,rt:4.8,rv:294,bio:'Sports medicine, joint preservation and arthroscopic surgery.'},
+ {id:'d6',name:'Priya Kaur',cred:'MD',spec:'Psychiatry',school:'UCSF School of Medicine',yr:2013,exp:12,langs:'English, Punjabi',fee:220,rt:4.9,rv:203,bio:'Mood and anxiety disorders, adult ADHD and medication management.'},
+ {id:'d7',name:'Thomas Reyes',cred:'MD, FACOG',spec:'Obstetrics & Gynecology',school:'Baylor College of Medicine',yr:2010,exp:15,langs:'English, Spanish',fee:240,rt:4.9,rv:466,bio:'Prenatal care and minimally invasive gynecologic surgery.'},
+ {id:'d8',name:'Amara Bello',cred:'MD',spec:'Endocrinology',school:'Duke University School of Medicine',yr:2014,exp:11,langs:'English',fee:260,rt:4.8,rv:181,bio:'Diabetes, thyroid disorders and metabolic and bone health.'},
+ {id:'d9',name:'Daniel Hoang',cred:'MD, PhD',spec:'Neurology',school:'Yale School of Medicine',yr:2008,exp:17,langs:'English, Vietnamese',fee:300,rt:4.9,rv:355,bio:'Stroke, epilepsy and neurodegenerative disease.'},
+ {id:'d10',name:'Grace Okonkwo',cred:'MD, FACS',spec:'Oncology',school:'Washington University School of Medicine',yr:2006,exp:19,langs:'English',fee:360,rt:5.0,rv:602,bio:'Surgical oncology, breast and colorectal cancer programmes.'},
+ {id:'d11',name:'Isaac Bergman',cred:'MD',spec:'Gastroenterology',school:'Vanderbilt University School of Medicine',yr:2011,exp:14,langs:'English, German',fee:280,rt:4.7,rv:248,bio:'Therapeutic endoscopy, IBD and hepatology.'},
+ {id:'d12',name:'Leila Haddad',cred:'MD, FASN',spec:'Nephrology',school:'Weill Cornell Medical College',yr:2012,exp:13,langs:'English, Arabic',fee:290,rt:4.8,rv:167,bio:'Chronic kidney disease, dialysis and transplant medicine.'}
+];
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"/></svg>';
+const SPECIALTIES=[
+ {n:'Cardiology',c:14},
+ {n:'Oncology',c:22},
+ {n:'Neurology',c:11},
+ {n:'Orthopedics',c:16},
+ {n:'Gastroenterology',c:9},
+ {n:'Pulmonology',c:8},
+ {n:'Nephrology',c:7},
+ {n:'Urology',c:6},
+ {n:'Dermatology',c:10},
+ {n:'Endocrinology',c:7},
+ {n:'Obstetrics & Gynecology',c:13},
+ {n:'Pediatrics',c:15},
+ {n:'Psychiatry',c:9},
+ {n:'Internal Medicine',c:24},
+ {n:'Ophthalmology',c:8},
+ {n:'ENT',c:7},
+ {n:'Rheumatology',c:5},
+ {n:'Emergency Medicine',c:19}
+];
+const CONDITIONS=[
+ ['Chest pain, blockages, valve disorders','Angioplasty · Bypass surgery · Valve replacement','Cardiology'],
+ ['Stroke, seizures, memory decline','Clot retrieval · EEG monitoring · Neuro-rehabilitation','Neurology'],
+ ['Acid reflux, IBD, liver disease','Endoscopy · Laparoscopic GI surgery · Hepatology','Gastroenterology'],
+ ['Kidney stones, chronic kidney disease','Lithotripsy · Dialysis · Transplant workup','Nephrology & Urology'],
+ ['Fractures, arthritis, joint pain','Joint replacement · Arthroscopy · Spine surgery','Orthopedics'],
+ ['Pregnancy, fibroids, menstrual disorders','Prenatal care · C-section · Laparoscopic gynae surgery','Obstetrics & Gynecology'],
+ ['Breast, colorectal, prostate and blood cancers','Chemotherapy · Radiation · Robotic cancer surgery','Oncology'],
+ ['Childhood illness, vaccination, growth concerns','Immunisation · Paediatric surgery · Neonatal ICU','Pediatrics'],
+ ['Diabetes, thyroid nodules, hormonal imbalance','Thyroidectomy · Insulin management · Bone density','Endocrinology'],
+ ['Anxiety, depression, ADHD','Psychotherapy · Medication management · Assessment','Psychiatry']
+];
+const FAQS=[
+ ['How quickly will I actually get the confirmation call?','Within about a minute of submitting the booking. The call itself takes under ninety seconds — the assistant reads back your doctor, date, time and fee, and you confirm. If you miss it, the front desk follows up by phone during working hours.'],
+ ['Can the assistant answer questions about my symptoms?','No, and that is deliberate. It handles scheduling only. If you raise anything clinical — symptoms, medication, test results, whether something is serious — it will tell you plainly that it cannot advise and hand you to a clinician. If what you describe sounds urgent, it will tell you to call 911.'],
+ ['What if the appointment details are wrong?','Say so on the call. The assistant will not try to fix it itself — it flags the booking and the front desk calls you back within the hour to rearrange with a person.'],
+ ['Do I have to pay online to book?','No. Choose "pay at the hospital" and settle at the front desk on the day by card, cash or insurance. Paying online simply saves you the queue.'],
+ ['Will you verify my insurance before the visit?','Yes. We check coverage and send a written estimate before your appointment rather than a surprise bill afterwards. Self-pay rates are published for every specialty.'],
+ ['Is this a real hospital?','No. Northline Health is a fictional clinic built as a demonstration of an AI scheduling workflow. The physicians, statistics and availability are invented. The confirmation phone call, however, is real and will actually dial the number you enter.']
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h};
+const inits=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const fmtT=t=>{const[H,m]=t.split(':').map(Number);const h=H%12||12;return `${h}:${String(m).padStart(2,'0')} ${H<12?'AM':'PM'}`};
+const TIMES=['09:00','09:40','10:20','11:00','11:40','13:20','14:00','14:40','15:20','16:00','16:40'];
+function mkDays(){const o=[],d=new Date();d.setHours(0,0,0,0);
+  while(o.length<12){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;o.push(new Date(d))}return o}
+const DAYS=mkDays();
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const longD=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+/* Busier physicians have thinner books. Deterministic — a slot always reads
+   the same across reloads without anything being stored. */
+const DENS={d1:2,d2:5,d3:3,d4:1,d5:6,d6:3,d7:4,d8:2,d9:5,d10:6,d11:3,d12:4};
+const free=(id,d,t)=>{if(d.getDay()===6&&t>'13:00')return false;return hash(id+iso(d)+t)%10>(DENS[id]??3)};
+function nextFree(id){for(const d of DAYS)for(const t of TIMES)if(free(id,d,t))
+  return `${d.toLocaleDateString('en-US',{weekday:'short'})} ${fmtT(t)}`;return 'Call us'}
+
+/* build static blocks */
+/* icons/s1..s18 map 1:1 to SPECIALTIES order */
+$('#specGrid').innerHTML=SPECIALTIES.map((s,i)=>
+ `<button class="sp" data-sp="${s.n}">
+   <img src="icons/s${i+1}.png" width="52" height="52" loading="lazy" decoding="async" alt="">
+   <span><b>${s.n}</b><span>${s.c} physicians</span></span></button>`).join('');
+$('#condRows').innerHTML=CONDITIONS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('#faqList').innerHTML=FAQS.map(f=>`<details class="q"><summary><span>${f[0]}</span>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </summary><div class="a">${f[1]}</div></details>`).join('');
+const uniqSpec=[...new Set(DOCTORS.map(d=>d.spec))];
+$('#h-spec').innerHTML+=uniqSpec.map(s=>`<option value="${s}">${s}</option>`).join('');
+
+/* directory */
+let filt='All';
+$('#filters').innerHTML=['All',...uniqSpec].map(s=>
+ `<button class="chip" data-spec="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  filt=b.dataset.spec;$$('#filters .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));paint()});
+$('#specGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;
+  const s=b.dataset.sp, has=uniqSpec.includes(s);
+  filt=has?s:'All';
+  $$('#filters .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.spec===filt));
+  paint();$('#doctors').scrollIntoView({behavior:'smooth'})});
+
+function paint(){
+  const l=DOCTORS.filter(d=>filt==='All'||d.spec===filt);
+  $('#empty').hidden=l.length>0;
+  $('#docs').innerHTML=l.map(d=>`
+   <article class="doc">
+    <div class="doc-t">
+      <img class="av" src="img/${d.id}.jpg" width="92" height="92" loading="lazy" decoding="async"
+           alt="Portrait of Dr. ${d.name}, ${d.spec}">
+      <div class="doc-hd"><div class="doc-n">Dr. ${d.name}</div><div class="doc-c">${d.cred}</div>
+        <div class="rate">${STAR}<b>${d.rt.toFixed(1)}</b><span>· ${d.rv} reviews</span></div>
+        <div class="avail">Accepting new patients</div></div></div>
+    <span class="pill">${d.spec}</span>
+    <p class="doc-b">${d.bio}</p>
+    <div class="doc-m">
+      <div class="mr"><span>Trained at</span><span>${d.school}</span></div>
+      <div class="mr"><span>Class of</span><span class="tnum">${d.yr}</span></div>
+      <div class="mr"><span>In practice</span><span class="tnum">${d.exp} years</span></div>
+      <div class="mr"><span>Languages</span><span>${d.langs}</span></div></div>
+    <div class="doc-f"><div><div class="fee">$${d.fee}<small>consult</small></div>
+      <div class="nx">Next: ${nextFree(d.id)}</div></div>
+      <button class="btn btn-brand" data-book data-doc="${d.id}">Book</button></div>
+   </article>`).join('');
+}
+paint();
+
+/* drawer */
+const T=['Choose a physician','Pick a date and time','Your details','Review and confirm','Booking received'];
+let step=0,sel={doc:null,date:null,time:null},lastF=null;
+const drw=$('#drw'),scrim=$('#scrim');
+
+function openD(docId,pre){
+  lastF=document.activeElement;step=0;sel={doc:null,date:null,time:null};
+  if(docId){sel.doc=DOCTORS.find(d=>d.id===docId);step=1}
+  else if(pre){const m=DOCTORS.find(d=>d.spec===pre);if(m){sel.doc=m;step=1}}
+  drw.classList.add('on');scrim.classList.add('on');drw.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';picks();if(step===1)pDays();go(step);
+  setTimeout(()=>$('#dX').focus(),80);
+}
+function closeD(){drw.classList.remove('on');scrim.classList.remove('on');drw.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';if(lastF)lastF.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){e.preventDefault();openD(b.dataset.doc)}});
+$('#dX').onclick=closeD;scrim.onclick=closeD;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&drw.classList.contains('on'))closeD();
+  if(e.key==='Tab'&&drw.classList.contains('on')){
+    const f=[...drw.querySelectorAll('button,input,select,[href]')].filter(x=>!x.disabled&&x.offsetParent);
+    if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* hero form → drawer */
+$('#h-go').onclick=()=>{
+  let ok=true;
+  const nm=$('#h-name').value.trim(),ph=$('#h-phone').value.replace(/\D/g,'');
+  $('#h-name-f').classList.toggle('bad',nm.length<2);if(nm.length<2)ok=false;
+  $('#h-phone-f').classList.toggle('bad',ph.length<7);if(ph.length<7)ok=false;
+  if(!ok)return;
+  $('#i-name').value=nm;$('#i-phone').value=$('#h-phone').value;$('#i-cc').value=$('#h-cc').value;
+  openD(null,$('#h-spec').value||null);
+};
+$$('#h-name,#h-phone').forEach(i=>i.addEventListener('input',()=>i.closest('.fld').classList.remove('bad')));
+
+function go(n){step=n;
+  $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.pane===n));
+  $('#dhT').textContent=T[n];$('#dhS').textContent=n===4?'Complete':`Step ${n+1} of 4`;
+  $('#dBar').style.width=`${(n+1)/5*100}%`;
+  $('#dF').style.display=n===4?'none':'flex';
+  $('#dBack').style.display=n===0?'none':'block';
+  $('#dNext').textContent=n===3?'Confirm booking':'Continue';
+  if(n===3)pSum();gate();$('#dB').scrollTop=0}
+function gate(){let ok=false;
+  if(step===0)ok=!!sel.doc;else if(step===1)ok=!!(sel.date&&sel.time);else ok=true;
+  $('#dNext').disabled=!ok}
+
+function picks(){$('#pickDocs').innerHTML=DOCTORS.map(d=>`
+  <button class="pick" data-pick="${d.id}" aria-pressed="${sel.doc&&sel.doc.id===d.id}">
+   <img class="av av-s" src="img/${d.id}.jpg" width="46" height="46" loading="lazy" decoding="async" alt="">
+   <span><span class="pk-n">Dr. ${d.name}</span><span class="pk-s">${d.spec} · ${d.exp} yrs · ★ ${d.rt.toFixed(1)}</span></span>
+   <span class="pk-r"><span class="pk-n tnum">$${d.fee}</span><span class="pk-s">consult</span></span></button>`).join('')}
+$('#pickDocs').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;
+  sel.doc=DOCTORS.find(d=>d.id===b.dataset.pick);sel.date=null;sel.time=null;picks();gate()});
+
+function pDays(){$('#days').innerHTML=DAYS.map((d,i)=>`
+  <button class="day" data-day="${i}" aria-pressed="${sel.date&&iso(sel.date)===iso(d)}">
+   <span>${d.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${d.getDate()}</b>
+   <span>${d.toLocaleDateString('en-US',{month:'short'})}</span></button>`).join('');pTimes()}
+function pTimes(){if(!sel.date){$('#times').innerHTML='<p style="grid-column:1/-1;color:var(--ink-3);font-size:.8125rem">Pick a date to see available times.</p>';return}
+  $('#times').innerHTML=TIMES.map(t=>{const f=free(sel.doc.id,sel.date,t);
+   return `<button class="time" data-time="${t}" ${f?'':'disabled'} aria-pressed="${sel.time===t}">${fmtT(t)}</button>`}).join('')}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;
+  sel.date=DAYS[+b.dataset.day];sel.time=null;pDays();gate()});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('[data-time]');if(!b||b.disabled)return;
+  sel.time=b.dataset.time;pTimes();gate()});
+
+const payM=()=>document.querySelector('input[name=pay]:checked').value;
+function pSum(){$('#sum').innerHTML=`
+  <div class="sr"><span>Physician</span><span>Dr. ${sel.doc.name}, ${sel.doc.cred}</span></div>
+  <div class="sr"><span>Specialty</span><span>${sel.doc.spec}</span></div>
+  <div class="sr"><span>Date</span><span>${longD(sel.date)}</span></div>
+  <div class="sr"><span>Time</span><span class="tnum">${fmtT(sel.time)}</span></div>
+  <div class="sr"><span>Patient</span><span>${$('#i-name').value.trim()}</span></div>
+  <div class="sr"><span>Mobile</span><span class="tnum">${$('#i-cc').value} ${$('#i-phone').value.trim()}</span></div>
+  <div class="sr"><span>Payment</span><span>${payM()}</span></div>
+  <div class="sr"><span>Consultation fee</span><span class="tnum">$${sel.doc.fee}</span></div>`}
+
+function valid(){let ok=true;
+  const n=$('#i-name').value.trim(),p=$('#i-phone').value.replace(/\D/g,''),e=$('#i-email').value.trim();
+  const set=(id,bad)=>{$(id).classList.toggle('bad',bad);if(bad)ok=false};
+  set('#f-name',n.length<2);set('#f-phone',p.length<7);
+  set('#f-email',!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e));
+  if(!ok){const f=$('.fld.bad input');if(f)f.focus()}return ok}
+$$('#i-name,#i-phone,#i-email').forEach(i=>i.addEventListener('input',()=>i.closest('.fld').classList.remove('bad')));
+
+$('#dBack').onclick=()=>go(Math.max(0,step-1));
+$('#dNext').onclick=()=>{
+  if(step===0){pDays();return go(1)}
+  if(step===1)return go(2);
+  if(step===2){if(!valid())return;return go(3)}
+  if(step===3)return send()};
+
+async function send(){
+  const b=$('#dNext');b.disabled=true;b.textContent='Booking…';
+  const ref='NH-'+String(Date.now()).slice(-6);
+  const pl={booking_id:ref,patient_name:$('#i-name').value.trim(),
+    phone:$('#i-cc').value+$('#i-phone').value.replace(/\D/g,''),email:$('#i-email').value.trim(),
+    doctor_name:`Dr. ${sel.doc.name}`,specialty:sel.doc.spec,appointment_date:longD(sel.date),
+    appointment_time:fmtT(sel.time),fee:`$${sel.doc.fee}`,payment_mode:payM()};
+  let called=false,msg='';
+  try{const r=await fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)});
+    const j=await r.json().catch(()=>({}));called=r.ok&&j.called===true;msg=j.message||''}
+  catch(err){msg='Could not reach the booking service.'}
+  go(4);$('#dRef').textContent=`Reference ${ref}`;
+  if(called){
+    $('#dTitle').textContent='Your phone is about to ring';
+    $('#dMsg').textContent=`We're calling ${pl.phone} now to confirm. It takes under a minute.`;
+    $('#dNote').innerHTML=`<strong>On the call:</strong> our assistant reads back Dr. ${sel.doc.name}, ${longD(sel.date)} at ${fmtT(sel.time)}, and the $${sel.doc.fee} fee. Say yes and you're booked. Say no and the front desk calls you back within the hour.`;
+  }else{
+    $('#dTitle').textContent='Appointment held';
+    $('#dMsg').textContent='Your slot is reserved. The confirmation call could not be placed automatically.';
+    $('#dNote').innerHTML=`<strong>Demo note:</strong> ${msg||'The call service did not respond.'} Check that <code>OMNIDIM_API_KEY</code> and <code>OMNIDIM_AGENT_ID</code> are set in your Vercel environment variables.`;
+  }
+  b.textContent='Confirm booking';
+}
+</script>
+</body>
+</html>
